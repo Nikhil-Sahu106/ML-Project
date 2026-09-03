@@ -91,6 +91,12 @@ class DataTransformation:
             test_arr=np.c_[input_feature_test_array,np.array(target_feature_test_df)]
 
             logging.info(f'Saved preprocessing object.')
+
+            save_object(
+                file_path=self.data_transformation_config.preprocessor_obj_file_path,
+                obj=preprocessing_obj
+            )
+
             return train_arr,test_arr
 
         except Exception as e:
